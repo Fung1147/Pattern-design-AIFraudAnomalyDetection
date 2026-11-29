@@ -6,9 +6,9 @@ namespace Abstract.Factory.Models
     public class Client
     {
         private RegionalFraudFactory _factory;
-        private FraudAiScorer? _aiScorer;
+        private AiScorer? _aiScorer;
         private ComplianceValidator? _validator;
-        private FraudAlertNotifier? _notifier;
+        private AlertNotifier? _notifier;
 
         public Client(RegionalFraudFactory factory)
         {
@@ -36,11 +36,13 @@ namespace Abstract.Factory.Models
             }
 
             Console.WriteLine($"--- ตรวจสอบรายการ {tx.TransactionId} (ภูมิภาค: {tx.RegionCode}) ---");
-            bool isCompliant = _validator!.ValidateCompliance(tx);
+            
+            bool isCompliant = _validator!.Validate(tx);
             double riskScore = _aiScorer!.CalculateRiskScore(tx);
 
             string decision = (!isCompliant || riskScore > 0.80) ? "REJECT / FREEZE" : "APPROVE";
             _notifier!.DispatchAlert(tx, decision);
+
             Console.WriteLine($"--> ผลการตัดสินใจระบบ: {decision}\n");
         }
     }

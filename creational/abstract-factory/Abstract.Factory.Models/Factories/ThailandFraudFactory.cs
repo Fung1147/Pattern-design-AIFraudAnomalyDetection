@@ -5,8 +5,8 @@ namespace Abstract.Factory.Models.Factories
 {
     public class ThailandFraudFactory : RegionalFraudFactory
     {
-        public FraudAiScorer CreateAiScorer() => new ThaiBehaviorAiScorer();
+        public AiScorer CreateAiScorer() => new ThaiBehaviorAiScorer();
         public ComplianceValidator CreateComplianceValidator() => new BotPdpaValidator();
-        public FraudAlertNotifier CreateAlertNotifier() => new ThaiPromptPayNotifier();
+        public AlertNotifier CreateAlertNotifier() => new ThaiPromptPayNotifier();
     }
 }

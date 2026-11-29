@@ -5,8 +5,8 @@ namespace Abstract.Factory.Models.Factories
 {
     public class JapanFraudFactory : RegionalFraudFactory
     {
-        public FraudAiScorer CreateAiScorer() => new JapanZenginAiScorer();
+        public AiScorer CreateAiScorer() => new JapanZenginAiScorer();
         public ComplianceValidator CreateComplianceValidator() => new FsaAppiValidator();
-        public FraudAlertNotifier CreateAlertNotifier() => new JapanJfsaNotifier();
+        public AlertNotifier CreateAlertNotifier() => new JapanJfsaNotifier();
     }
 }

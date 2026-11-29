@@ -1,8 +1,8 @@
 namespace Abstract.Factory.Models.Products
 {
-    public interface ComplianceValidator
+    public abstract class ComplianceValidator
     {
-        string RegulationCode { get; }
-        bool ValidateCompliance(RegionTransaction tx);
+        public abstract string RegulationCode { get; }
+        public abstract bool Validate(RegionTransaction tx);
     }
 }

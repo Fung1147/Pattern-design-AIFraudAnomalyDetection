@@ -2,7 +2,7 @@ namespace Factory.Method.Models.Products
 {
     public class CreditCardExtractor : TransactionExtractor
     {
-        public string ChannelType {get;} = "CREDIT_CARD";
+        public string ChannelType { get; } = "CREDIT_CARD";
         private string _standard = "PCI-DSS v4.0";
 
         public void ParseData(TransactionData data)

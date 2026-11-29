@@ -1,10 +1,10 @@
 namespace Abstract.Factory.Models.Products.Us
 {
-    public class UsFbiSarNotifier : FraudAlertNotifier
+    public class UsFbiSarNotifier : AlertNotifier
     {
-        public string ChannelName => "US-FinCEN-SAR-Portal";
+        public override string ChannelName { get; } = "US-FinCEN-SAR-Portal";
 
-        public void DispatchAlert(RegionTransaction tx, string decision)
+        public override void DispatchAlert(RegionTransaction tx, string decision)
             => Console.WriteLine($"[{ChannelName}] บันทึก Suspicious Activity Report ({decision}) สำหรับ {tx.TransactionId}");
     }
 }

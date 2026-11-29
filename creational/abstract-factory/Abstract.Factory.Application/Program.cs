@@ -1,7 +1,7 @@
 ﻿using Abstract.Factory.Models;
 using Abstract.Factory.Models.Factories;
 
-Console.WriteLine("=== [02] Abstract Factory ===\n");
+Console.WriteLine("=== Abstract Factory ===\n");
 
 Client fraudClient = new Client(new ThailandFraudFactory());
 fraudClient.CreateSuite();

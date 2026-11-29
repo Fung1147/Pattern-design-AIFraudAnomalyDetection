@@ -4,8 +4,8 @@ namespace Abstract.Factory.Models.Factories
 {
     public interface RegionalFraudFactory
     {
-        FraudAiScorer CreateAiScorer();
+        AiScorer CreateAiScorer();
         ComplianceValidator CreateComplianceValidator();
-        FraudAlertNotifier CreateAlertNotifier();
+        AlertNotifier CreateAlertNotifier();
     }
 }

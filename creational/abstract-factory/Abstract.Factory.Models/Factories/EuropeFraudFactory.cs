@@ -5,8 +5,8 @@ namespace Abstract.Factory.Models.Factories
 {
     public class EuropeFraudFactory : RegionalFraudFactory
     {
-        public FraudAiScorer CreateAiScorer() => new EuSepaAiScorer();
+        public AiScorer CreateAiScorer() => new EuSepaAiScorer();
         public ComplianceValidator CreateComplianceValidator() => new GdprPsd2Validator();
-        public FraudAlertNotifier CreateAlertNotifier() => new EuEbaSwiftNotifier();
+        public AlertNotifier CreateAlertNotifier() => new EuEbaSwiftNotifier();
     }
 }

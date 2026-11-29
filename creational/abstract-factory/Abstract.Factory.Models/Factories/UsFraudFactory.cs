@@ -5,8 +5,8 @@ namespace Abstract.Factory.Models.Factories
 {
     public class UsFraudFactory : RegionalFraudFactory
     {
-        public FraudAiScorer CreateAiScorer() => new UsFicoAiScorer();
+        public AiScorer CreateAiScorer() => new UsFicoAiScorer();
         public ComplianceValidator CreateComplianceValidator() => new FincenBsaValidator();
-        public FraudAlertNotifier CreateAlertNotifier() => new UsFbiSarNotifier();
+        public AlertNotifier CreateAlertNotifier() => new UsFbiSarNotifier();
     }
 }

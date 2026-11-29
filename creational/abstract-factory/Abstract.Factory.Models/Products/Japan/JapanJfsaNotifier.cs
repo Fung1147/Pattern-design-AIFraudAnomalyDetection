@@ -1,10 +1,10 @@
 namespace Abstract.Factory.Models.Products.Japan
 {
-    public class JapanJfsaNotifier : FraudAlertNotifier
+    public class JapanJfsaNotifier : AlertNotifier
     {
-        public string ChannelName => "JP-JFSA-AlertSystem";
+        public override string ChannelName {get;} =  "JP-JFSA-AlertSystem";
 
-        public void DispatchAlert(RegionTransaction tx, string decision)
+        public override void DispatchAlert(RegionTransaction tx, string decision)
             => Console.WriteLine($"[{ChannelName}] แจ้งเตือนระบบเฝ้าระวัง JFSA ({decision}) รายการ {tx.TransactionId}");
     }
 }

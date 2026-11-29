@@ -1,10 +1,10 @@
 namespace Abstract.Factory.Models.Products.Europe
 {
-    public class EuEbaSwiftNotifier : FraudAlertNotifier
+    public class EuEbaSwiftNotifier : AlertNotifier
     {
-        public string ChannelName => "EU-EBA-FraudHub";
+        public override string ChannelName {get;} = "EU-EBA-SWIFT";
 
-        public void DispatchAlert(RegionTransaction tx, string decision)
+        public override void DispatchAlert(RegionTransaction tx, string decision)
             => Console.WriteLine($"[{ChannelName}] รายงานสถานะ {tx.TransactionId} ({decision}) เข้าเครือข่าย SEPA");
     }
 }
