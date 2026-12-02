@@ -12,4 +12,8 @@
     <Project Path="creational/factory-method/Factory.Method.Application/Factory.Method.Application.csproj" />
     <Project Path="creational/factory-method/Factory.Method.Models/Factory.Method.Models.csproj" />
   </Folder>
+  <Folder Name="/creational/prototype/">
+    <Project Path="creational/prototype/Prototype.Application/Prototype.Application.csproj" />
+    <Project Path="creational/prototype/Prototype.Models/Prototype.Models.csproj" />
+  </Folder>
 </Solution>

@@ -1,17 +1,40 @@
 ﻿using Abstract.Factory.Models;
 using Abstract.Factory.Models.Factories;
+using Abstract.Factory.Models.Products;
 
-Console.WriteLine("=== Abstract Factory ===\n");
+namespace Abstract.Factory.Application
+{
+    class Program
+    {
+        static void client(RegionalFraudFactory factory)
+        {
+            ComplianceValidator validator = factory.CreateComplianceValidator();
+            AiScorer aiScorer = factory.CreateAiScorer();
+            AlertNotifier notifier = factory.CreateAlertNotifier();
 
-Client fraudClient = new Client(new ThailandFraudFactory());
-fraudClient.CreateSuite();
-fraudClient.ProcessTransaction(new RegionTransaction("TX-TH-881", "TH", 65000m, false));
+            validator.Validate();
+            aiScorer.CalculateRiskScore();
+            notifier.DispatchAlert();
+            Console.WriteLine("");
+        }
 
-fraudClient.SetFactory(new EuropeFraudFactory());
-fraudClient.ProcessTransaction(new RegionTransaction("TX-EU-402", "EU", 2500m, true));
+        static void Main()
+        {
+            RegionalFraudFactory factory = new ThailandFraudFactory();
+            client(factory);
 
-fraudClient.SetFactory(new UsFraudFactory());
-fraudClient.ProcessTransaction(new RegionTransaction("TX-US-905", "US", 15000m, false));
+            factory = new EuropeFraudFactory();
+            client(factory);
 
-fraudClient.SetFactory(new JapanFraudFactory());
-fraudClient.ProcessTransaction(new RegionTransaction("TX-JP-112", "JP", 500000m, true));
+            Console.WriteLine("-----------------------------------------");
+
+            factory = new UsFraudFactory();
+            Client fraudClient = new Client(factory);
+            fraudClient.Process();
+
+            factory = new JapanFraudFactory();
+            fraudClient.Factory = factory;
+            fraudClient.Process();
+        }
+    }
+}
