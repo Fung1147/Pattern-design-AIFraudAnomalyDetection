@@ -2,7 +2,7 @@ using Builder.Models.Builders;
 
 namespace Builder.Models.Directors
 {
-    public class FraudDirector
+    public class Director
     {
         // Lightweight (Edge / Mobile)
         public void ConstructLightweightModel(FraudModelBuilder builder, string modelId)
@@ -12,7 +12,7 @@ namespace Builder.Models.Directors
             builder.BuildDataIngestion();
             builder.BuildFeatureEngineering();
             builder.BuildCoreAlgorithm("Lightweight");
-            builder.BuildThresholdAndDomainSpecs(0.85, "Lightweight");
+            builder.BuildThresholdSpecs(0.85, "Lightweight");
             builder.BuildExplainabilityModule(false);
             builder.BuildAlertIntegration();
         }
@@ -25,7 +25,7 @@ namespace Builder.Models.Directors
             builder.BuildDataIngestion();
             builder.BuildFeatureEngineering();
             builder.BuildCoreAlgorithm("Standard");
-            builder.BuildThresholdAndDomainSpecs(0.75, "Standard");
+            builder.BuildThresholdSpecs(0.75, "Standard");
             builder.BuildExplainabilityModule(true);
             builder.BuildAlertIntegration();
         }
@@ -38,7 +38,7 @@ namespace Builder.Models.Directors
             builder.BuildDataIngestion();
             builder.BuildFeatureEngineering();
             builder.BuildCoreAlgorithm("Enterprise");
-            builder.BuildThresholdAndDomainSpecs(0.65, "Enterprise");
+            builder.BuildThresholdSpecs(0.65, "Enterprise");
             builder.BuildExplainabilityModule(true);
             builder.BuildAlertIntegration();
         }

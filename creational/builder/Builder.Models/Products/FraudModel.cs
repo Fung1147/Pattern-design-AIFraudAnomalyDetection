@@ -1,6 +1,6 @@
 namespace Builder.Models.Products
 {
-    public abstract class FraudDetectionModel
+    public abstract class FraudModel
     {
         public string ModelId { get; set; } = string.Empty;
         public string TierLevel { get; set; } = string.Empty;

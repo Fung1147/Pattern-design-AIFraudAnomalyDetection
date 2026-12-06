@@ -25,7 +25,7 @@ namespace Builder.Models.Builders
         public void BuildCoreAlgorithm(string tier)
             => _model.CoreAlgorithm = tier == "Enterprise" ? "Ensemble (XGBoost + DeepTabNet)" : "LightGBM Fast-Tree";
 
-        public void BuildThresholdAndDomainSpecs(double threshold, string tier)
+        public void BuildThresholdSpecs(double threshold, string tier)
         {
             _model.RiskThreshold = threshold;
             _model.VelocityWindowSeconds = tier == "Lightweight" ? 60 : 3600;

@@ -1,6 +1,6 @@
 namespace Builder.Models.Products
 {
-    public class AccountTakeover : FraudDetectionModel
+    public class AccountTakeover : FraudModel
     {
         public string DeviceFingerprintDepth { get; set; } = string.Empty;
         public bool RequiresBehavioralBiometrics { get; set; }

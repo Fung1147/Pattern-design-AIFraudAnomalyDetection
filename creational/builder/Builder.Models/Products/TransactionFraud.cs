@@ -1,6 +1,6 @@
 namespace Builder.Models.Products
 {
-    public class TransactionFraud : FraudDetectionModel
+    public class TransactionFraud : FraudModel
     {
         public int VelocityWindowSeconds { get; set; }
         public string SupportedPaymentRails { get; set; } = string.Empty;

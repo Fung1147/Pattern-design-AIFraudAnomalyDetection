@@ -35,6 +35,25 @@ namespace Abstract.Factory.Application
             factory = new JapanFraudFactory();
             fraudClient.Factory = factory;
             fraudClient.Process();
+
+            Console.WriteLine("-----------------------------------------");
+
+            List<RegionalFraudFactory> factories = new List<RegionalFraudFactory>
+            {
+                new ThailandFraudFactory(),
+                new JapanFraudFactory(),
+                new EuropeFraudFactory(),
+                new UsFraudFactory()
+            };
+
+            Client fraudClient2 = new Client(factories[0]);
+
+            foreach (RegionalFraudFactory thefactory in factories)
+            {
+                fraudClient2.Factory = thefactory;
+                fraudClient2.Process();
+            }
+
         }
     }
 }

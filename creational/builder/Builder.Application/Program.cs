@@ -1,11 +1,10 @@
-﻿using System;
-using Builder.Models.Builders;
+﻿using Builder.Models.Builders;
 using Builder.Models.Directors;
 using Builder.Models.Products;
 
-Console.WriteLine("=== [03] Builder Pattern: AI Fraud Detection Pipeline Builder ===\n");
+Console.WriteLine("=== Builder Pattern ===\n");
 
-FraudDirector director = new FraudDirector();
+Director director = new Director();
 
 // สร้างโมเดลจับทุจริตธุรกรรม + Lightweight
 TransactionFraudBuilder txBuilder = new TransactionFraudBuilder();

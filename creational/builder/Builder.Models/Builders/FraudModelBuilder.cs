@@ -7,7 +7,7 @@ namespace Builder.Models.Builders
         void BuildDataIngestion();
         void BuildFeatureEngineering();
         void BuildCoreAlgorithm(string tier);
-        void BuildThresholdAndDomainSpecs(double threshold, string tier);
+        void BuildThresholdSpecs(double threshold, string tier);
         void BuildExplainabilityModule(bool enableXai);
         void BuildAlertIntegration();
     }

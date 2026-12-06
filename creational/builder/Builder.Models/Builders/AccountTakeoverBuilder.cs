@@ -25,7 +25,7 @@ namespace Builder.Models.Builders
         public void BuildCoreAlgorithm(string tier)
             => _model.CoreAlgorithm = tier == "Enterprise" ? "Siamese Neural Network + Autoencoder" : "Isolation Forest";
 
-        public void BuildThresholdAndDomainSpecs(double threshold, string tier)
+        public void BuildThresholdSpecs(double threshold, string tier)
         {
             _model.RiskThreshold = threshold;
             _model.DeviceFingerprintDepth = tier == "Lightweight" ? "Basic HTTP/OS Header" : "Deep Canvas, WebGL & Sensor Entropy";

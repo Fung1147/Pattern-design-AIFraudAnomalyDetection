@@ -1,6 +1,6 @@
 namespace Builder.Models.Products
 {
-    public class MoneyLaundering : FraudDetectionModel
+    public class MoneyLaundering : FraudModel
     {
         public int GraphTraversalHops { get; set; }
         public string RegulatoryRuleSet { get; set; } = string.Empty;

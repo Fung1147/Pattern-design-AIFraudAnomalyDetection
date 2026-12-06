@@ -25,7 +25,7 @@ namespace Builder.Models.Builders
         public void BuildCoreAlgorithm(string tier)
             => _model.CoreAlgorithm = tier == "Enterprise" ? "Graph Neural Network (GraphSAGE)" : "Louvain Community Detection";
 
-        public void BuildThresholdAndDomainSpecs(double threshold, string tier)
+        public void BuildThresholdSpecs(double threshold, string tier)
         {
             _model.RiskThreshold = threshold;
             _model.GraphTraversalHops = tier == "Lightweight" ? 2 : (tier == "Standard" ? 4 : 7);

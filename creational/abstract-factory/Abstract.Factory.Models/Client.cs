@@ -17,11 +17,9 @@ namespace Abstract.Factory.Models
             ComplianceValidator validator = Factory.CreateComplianceValidator();
             AiScorer aiScorer = Factory.CreateAiScorer();
             AlertNotifier notifier = Factory.CreateAlertNotifier();
-
             validator.Validate();
             aiScorer.CalculateRiskScore();
             notifier.DispatchAlert();
-            Console.WriteLine();
         }
     }
 }
